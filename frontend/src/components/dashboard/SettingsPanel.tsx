@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { X, Loader2, AlertCircle, Download, Copy, Upload } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
-import { api, type AutomationStatusResponse } from '@/lib/api';
+import { api, IS_LOCAL, type AutomationStatusResponse } from '@/lib/api';
 
 interface SettingsPanelProps {
     onClose: () => void;
@@ -165,9 +165,14 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
         addLog(`Uploading ${file.name}...`);
 
         try {
-            const data = await api.uploadZip(file);
+            const data = await api.uploadZip(file, addLog);
             addLog(data.message || "Upload complete");
             setStatus('completed');
+            if (IS_LOCAL) {
+                // Reload so every widget re-reads the freshly imported data.
+                addLog('Reloading dashboards...');
+                setTimeout(() => window.location.reload(), 1200);
+            }
         } catch (err: any) {
             setError(err.message);
             addLog(`Error: ${err.message}`);
@@ -179,7 +184,7 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
     };
 
     return (
-        <div className="w-[400px] border-l bg-card flex flex-col h-full">
+        <div className="fixed inset-0 z-50 w-full md:static md:z-auto md:w-[400px] border-l bg-card flex flex-col h-full">
             {/* Header */}
             <div className="p-6 border-b flex items-center justify-between">
                 <h2 className="text-lg font-semibold">Settings</h2>
@@ -218,7 +223,7 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
                 {activeTab === 'automation' && (
                     <>
                         {/* Automation Config */}
-                        <div className="space-y-4">
+                        {!IS_LOCAL && <div className="space-y-4">
                             <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wider">Configuration</h3>
                             <div className="space-y-2">
                                 <Label>Daily Sync Time</Label>
@@ -233,7 +238,7 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
                                     </Button>
                                 </div>
                             </div>
-                        </div>
+                        </div>}
 
                         {/* Manual Actions */}
                         <div className="space-y-4">
@@ -260,7 +265,7 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
 
                             <div className="grid grid-cols-1 gap-3">
                                 {/* Login Flow */}
-                                {status === 'idle' && (
+                                {!IS_LOCAL && status === 'idle' && (
                                     <div className="space-y-3 p-3 border rounded-lg">
                                         <Label>Login</Label>
                                         <Input
@@ -295,7 +300,7 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
                                 )}
 
                                 {/* Actions */}
-                                <div className="space-y-2">
+                                {!IS_LOCAL && <div className="space-y-2">
                                     <Label>Data Sync</Label>
                                     <div className="grid grid-cols-2 gap-2">
                                         <Button
@@ -317,7 +322,7 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
                                             <span className="text-xs font-normal text-muted-foreground">Ingest Existing</span>
                                         </Button>
                                     </div>
-                                </div>
+                                </div>}
 
                                 {/* Manual Import */}
                                 <div className="space-y-2">
@@ -325,14 +330,16 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
                                     <div className="flex gap-2">
                                         <Input
                                             type="file"
-                                            accept=".zip"
+                                            accept=".zip,application/zip,application/x-zip-compressed"
                                             onChange={handleFileUpload}
                                             disabled={loading}
                                             className="cursor-pointer"
                                         />
                                     </div>
                                     <p className="text-[10px] text-muted-foreground">
-                                        Upload an Oura export ZIP file manually.
+                                        {IS_LOCAL
+                                            ? <>Request your export at membership.ouraring.com/data-export, then pick the downloaded ZIP here. Data stays on this phone.</>
+                                            : "Upload an Oura export ZIP file manually."}
                                     </p>
                                 </div>
                             </div>
@@ -368,7 +375,7 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
                         </div>
 
                         {/* Session Management (Bottom) */}
-                        <div className="pt-4 border-t space-y-4">
+                        {!IS_LOCAL && <div className="pt-4 border-t space-y-4">
                             <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wider">Session</h3>
                             <Button
                                 variant="destructive"
@@ -378,7 +385,7 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
                             >
                                 Clear Login Session
                             </Button>
-                        </div>
+                        </div>}
                     </>
                 )}
 

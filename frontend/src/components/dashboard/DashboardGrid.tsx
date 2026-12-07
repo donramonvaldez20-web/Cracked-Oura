@@ -1,3 +1,4 @@
+import { useIsMobile } from '@/hooks/useIsMobile';
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
 import RGL, { WidthProvider } from 'react-grid-layout/legacy';
@@ -40,6 +41,14 @@ export function DashboardGrid({
     selectedDate
 }: DashboardGridProps) {
     // Fix for RGL mounting issue
+    const isMobile = useIsMobile();
+    // On phones, stack widgets in reading order (top-to-bottom, left-to-right), full width.
+    const orderedWidgets = isMobile
+        ? [...widgets].sort((a, b) => {
+            const la = layout.find(l => l.i === a.id), lb = layout.find(l => l.i === b.id);
+            return ((la?.y ?? 0) - (lb?.y ?? 0)) || ((la?.x ?? 0) - (lb?.x ?? 0));
+        })
+        : widgets;
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
 
@@ -97,12 +106,12 @@ export function DashboardGrid({
                 </GridLayout >
             ) : (
                 <div
-                    className="grid grid-cols-12 gap-4 p-4"
+                    className={cn("grid grid-cols-12 gap-4", isMobile ? "p-0" : "p-4")}
                     style={{
                         gridAutoRows: '60px'
                     }}
                 >
-                    {widgets.map((widget) => {
+                    {orderedWidgets.map((widget) => {
                         const layoutItem = layout.find(l => l.i === widget.id);
                         if (!layoutItem) return null;
                         // This ensures the button is always visible for charts that support it, INCLUDING intraday ones (so user can pick "Selected Day")
@@ -113,7 +122,10 @@ export function DashboardGrid({
                             <div
                                 key={widget.id}
                                 className="relative group"
-                                style={{
+                                style={isMobile ? {
+                                    gridColumn: '1 / span 12',
+                                    gridRow: `auto / span ${Math.max(layoutItem.h || 1, 4)}`
+                                } : {
                                     gridColumn: `${(layoutItem.x || 0) + 1} / span ${layoutItem.w || 1}`,
                                     gridRow: `${(layoutItem.y || 0) + 1} / span ${layoutItem.h || 1}`
                                 }}

@@ -1,0 +1,573 @@
+{
+ "sleep": [
+  {
+   "name": "day",
+   "type": "DATE",
+   "is_json": false
+  },
+  {
+   "name": "score",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "contributors",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "optimal_bedtime",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "recommendation",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "status",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "average_spo2",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "breathing_disturbance_index",
+   "type": "INTEGER",
+   "is_json": false
+  }
+ ],
+ "activity": [
+  {
+   "name": "day",
+   "type": "DATE",
+   "is_json": false
+  },
+  {
+   "name": "score",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "steps",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "total_calories",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "active_calories",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "average_met",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "equivalent_walking_distance",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "contributors",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "class_5_min",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "met",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "stress",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "high_activity_met_minutes",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "high_activity_time",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "inactivity_alerts",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "low_activity_met_minutes",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "low_activity_time",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "medium_activity_met_minutes",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "medium_activity_time",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "meters_to_target",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "non_wear_time",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "resting_time",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "sedentary_met_minutes",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "sedentary_time",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "target_calories",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "target_meters",
+   "type": "INTEGER",
+   "is_json": false
+  }
+ ],
+ "readiness": [
+  {
+   "name": "day",
+   "type": "DATE",
+   "is_json": false
+  },
+  {
+   "name": "score",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "temperature_deviation",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "temperature_trend_deviation",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "contributors",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "stress_high",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "recovery_high",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "day_summary",
+   "type": "TEXT",
+   "is_json": false
+  }
+ ],
+ "resilience": [
+  {
+   "name": "day",
+   "type": "DATE",
+   "is_json": false
+  },
+  {
+   "name": "level",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "sleep_recovery",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "daytime_recovery",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "stress",
+   "type": "FLOAT",
+   "is_json": false
+  }
+ ],
+ "cardiovascular_age": [
+  {
+   "name": "day",
+   "type": "DATE",
+   "is_json": false
+  },
+  {
+   "name": "vascular_age",
+   "type": "INTEGER",
+   "is_json": false
+  }
+ ],
+ "sleep_session": [
+  {
+   "name": "day",
+   "type": "DATE",
+   "is_json": false
+  },
+  {
+   "name": "start_time",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "end_time",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "type",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "efficiency",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "latency",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "total_sleep_duration",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "deep_sleep_duration",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "rem_sleep_duration",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "light_sleep_duration",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "awake_time",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "average_heart_rate",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "average_hrv",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "sleep_phase_5_min",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "sleep_phase_30_sec",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "movement_30_sec",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "hr_data",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "hrv_data",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "readiness",
+   "type": "json",
+   "is_json": true
+  },
+  {
+   "name": "average_breath",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "bedtime_end",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "bedtime_start",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "lowest_heart_rate",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "low_battery_alert",
+   "type": "BOOLEAN",
+   "is_json": false
+  },
+  {
+   "name": "period",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "restless_periods",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "sleep_algorithm_version",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "sleep_score_delta",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "readiness_score_delta",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "time_in_bed",
+   "type": "INTEGER",
+   "is_json": false
+  }
+ ],
+ "workout": [
+  {
+   "name": "day",
+   "type": "DATE",
+   "is_json": false
+  },
+  {
+   "name": "start_time",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "end_time",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "activity",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "calories",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "distance",
+   "type": "FLOAT",
+   "is_json": false
+  },
+  {
+   "name": "intensity",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "label",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "source",
+   "type": "VARCHAR",
+   "is_json": false
+  }
+ ],
+ "meditation": [
+  {
+   "name": "day",
+   "type": "DATE",
+   "is_json": false
+  },
+  {
+   "name": "start_time",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "end_time",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "type",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "mood",
+   "type": "VARCHAR",
+   "is_json": false
+  }
+ ],
+ "ring_battery": [
+  {
+   "name": "timestamp",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "level",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "charging",
+   "type": "BOOLEAN",
+   "is_json": false
+  },
+  {
+   "name": "in_charger",
+   "type": "BOOLEAN",
+   "is_json": false
+  }
+ ],
+ "heart_rate": [
+  {
+   "name": "timestamp",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "bpm",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "source",
+   "type": "VARCHAR",
+   "is_json": false
+  }
+ ],
+ "temperature": [
+  {
+   "name": "timestamp",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "skin_temp",
+   "type": "FLOAT",
+   "is_json": false
+  }
+ ],
+ "ring_configuration": [
+  {
+   "name": "firmware_version",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "size",
+   "type": "INTEGER",
+   "is_json": false
+  },
+  {
+   "name": "color",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "hardware_type",
+   "type": "VARCHAR",
+   "is_json": false
+  }
+ ],
+ "tag": [
+  {
+   "name": "start_time",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "end_time",
+   "type": "DATETIME",
+   "is_json": false
+  },
+  {
+   "name": "tag_type_code",
+   "type": "VARCHAR",
+   "is_json": false
+  },
+  {
+   "name": "comment",
+   "type": "VARCHAR",
+   "is_json": false
+  }
+ ]
+}

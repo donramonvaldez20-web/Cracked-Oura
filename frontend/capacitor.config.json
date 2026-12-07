@@ -1,0 +1,8 @@
+{
+  "appId": "com.elmoahorinta.crackedoura",
+  "appName": "Cracked Oura",
+  "webDir": "dist-android",
+  "android": {
+    "backgroundColor": "#09090b"
+  }
+}

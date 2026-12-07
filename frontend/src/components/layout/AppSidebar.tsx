@@ -1,3 +1,4 @@
+import { IS_LOCAL } from '@/lib/api';
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -47,7 +48,7 @@ export function AppSidebar({
     onChatPageSelect,
     activeView = 'dashboard'
 }: AppSidebarProps) {
-    const [collapsed, setCollapsed] = useState(false);
+    const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editName, setEditName] = useState("");
 
@@ -166,8 +167,8 @@ export function AppSidebar({
                     )}
                 </div>
 
-                {/* Chat Page Link */}
-                <div className="px-2 mt-2 pt-2 border-t">
+                {/* Chat Page Link (needs the desktop backend) */}
+                {!IS_LOCAL && <div className="px-2 mt-2 pt-2 border-t">
                     <Button
                         variant={activeView === 'chat-page' ? "secondary" : "ghost"}
                         className={cn(
@@ -181,7 +182,7 @@ export function AppSidebar({
                         <Sparkles className="h-5 w-5 shrink-0" />
                         {!collapsed && <span className="truncate flex-1 text-left">AI Chat</span>}
                     </Button>
-                </div>
+                </div>}
             </ScrollArea>
 
             {/* Footer */}

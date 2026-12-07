@@ -1,3 +1,4 @@
+import { api } from '@/lib/api';
 import { useState, useEffect } from 'react';
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
@@ -65,8 +66,7 @@ export function JSONWidget({ data, date, fetchFullDump }: JSONWidgetProps) {
     useEffect(() => {
         if (fetchFullDump && date) {
             setLoading(true);
-            fetch(`http://localhost:8000/api/days/${date}?include_details=true`)
-                .then(res => res.json())
+            api.getDailyData(date, true)
                 .then(json => {
                     setFullData(json);
                     setLoading(false);

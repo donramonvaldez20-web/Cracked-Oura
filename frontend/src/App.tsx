@@ -119,7 +119,7 @@ function DashboardApp() {
               className="gap-2"
             >
               {isEditing ? <Check className="h-4 w-4" /> : <Edit2 className="h-4 w-4" />}
-              {isEditing ? "Done Editing" : "Edit Layout"}
+              <span className="hidden sm:inline">{isEditing ? "Done Editing" : "Edit Layout"}</span>
             </Button>
           </>
         ) : null

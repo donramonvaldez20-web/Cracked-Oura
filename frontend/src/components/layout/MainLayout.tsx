@@ -1,3 +1,4 @@
+import { IS_LOCAL } from '@/lib/api';
 import { AppSidebar } from "./AppSidebar";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Calendar as CalendarIcon, ChevronLeft, ChevronRight } from "lucide-react";
@@ -69,12 +70,12 @@ export function MainLayout({
             {/* Main Content Area */}
             <div className="flex-1 flex flex-col min-w-0">
                 {/* Header */}
-                <header className="h-16 border-b flex items-center justify-between px-6 bg-card/50 backdrop-blur supports-[backdrop-filter]:bg-card/50">
-                    <div className="flex items-center gap-4">
-                        <h1 className="text-xl font-semibold">{activeDashboardName}</h1>
-                        <div className="h-6 w-px bg-border" />
+                <header className="min-h-16 py-2 md:py-0 border-b flex flex-wrap gap-y-2 items-center justify-between px-3 md:px-6 bg-card/50 backdrop-blur supports-[backdrop-filter]:bg-card/50">
+                    <div className="flex items-center gap-2 md:gap-4 order-2 md:order-none w-full md:w-auto">
+                        <h1 className="hidden md:block text-xl font-semibold">{activeDashboardName}</h1>
+                        <div className="hidden md:block h-6 w-px bg-border" />
 
-                        <div className="flex items-center gap-1">
+                        <div className="flex flex-1 md:flex-none items-center gap-1">
                             <Button
                                 variant="outline"
                                 size="icon"
@@ -95,7 +96,7 @@ export function MainLayout({
                                     <Button
                                         variant={"outline"}
                                         className={cn(
-                                            "w-[240px] h-9 justify-start text-left font-normal",
+                                            "flex-1 md:flex-none md:w-[240px] h-9 justify-start text-left font-normal",
                                             !selectedDate && "text-muted-foreground"
                                         )}
                                     >
@@ -130,23 +131,24 @@ export function MainLayout({
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <h1 className="md:hidden text-lg font-semibold truncate order-1">{activeDashboardName}</h1>
+                    <div className="flex items-center gap-2 order-1 md:order-none">
                         {headerActions}
                         <ModeToggle />
-                        <Button
+                        {!IS_LOCAL && <Button
                             variant={isChatOpen ? "secondary" : "outline"}
                             size="sm"
                             onClick={onChatToggle}
                         >
                             <Sparkles className="h-4 w-4 mr-2" />
                             Ask AI
-                        </Button>
+                        </Button>}
                     </div>
                 </header>
 
                 {/* Dashboard Content */}
                 <div className="flex-1 flex overflow-hidden">
-                    <main className="flex-1 overflow-auto p-6 relative">
+                    <main className="flex-1 overflow-auto p-3 md:p-6 relative">
                         {children}
                     </main>
 

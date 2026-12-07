@@ -1,4 +1,9 @@
+import { localApi } from './local/localApi';
+
 const BASE_URL = 'http://localhost:8000';
+
+/** True in the Android build: data lives on the device instead of the Python backend. */
+export const IS_LOCAL = import.meta.env.VITE_LOCAL_DATA === 'true';
 
 export interface AutomationStatusResponse {
     status: 'idle' | 'login_needed' | 'otp_needed' | 'logged_in' | 'exporting' | 'ready_to_download' | 'downloading' | 'completed' | 'error';
@@ -11,7 +16,7 @@ export interface ChatMessage {
     thoughts?: any[];
 }
 
-export const api = {
+const remoteApi = {
     // --- Settings & Automation ---
     getSettings: async () => {
         const res = await fetch(`${BASE_URL}/api/settings`);
@@ -77,7 +82,7 @@ export const api = {
         return data;
     },
 
-    uploadZip: async (file: File) => {
+    uploadZip: async (file: File, _onProgress?: (msg: string) => void) => {
         const formData = new FormData();
         formData.append('file', file);
         const res = await fetch(`${BASE_URL}/api/ingest/zip`, {
@@ -90,8 +95,8 @@ export const api = {
     },
 
     // --- Dashboard Data ---
-    getDailyData: async (date: string) => {
-        const res = await fetch(`${BASE_URL}/api/days/${date}`);
+    getDailyData: async (date: string, includeDetails = false) => {
+        const res = await fetch(`${BASE_URL}/api/days/${date}${includeDetails ? '?include_details=true' : ''}`);
         if (!res.ok) throw new Error('Failed to fetch daily data');
         return res.json();
     },
@@ -113,7 +118,7 @@ export const api = {
     },
 
     getTrends: async (metric: string, startDate: string, endDate: string) => {
-        return api.getQuery(metric, startDate, endDate);
+        return remoteApi.getQuery(metric, startDate, endDate);
     },
 
     // --- Layout ---
@@ -144,3 +149,5 @@ export const api = {
         return res.json();
     }
 };
+
+export const api: typeof remoteApi = IS_LOCAL ? (localApi as unknown as typeof remoteApi) : remoteApi;
