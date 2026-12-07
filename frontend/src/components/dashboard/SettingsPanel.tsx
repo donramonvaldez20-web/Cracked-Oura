@@ -6,6 +6,7 @@ import { X, Loader2, AlertCircle, Download, Copy, Upload } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import { api, IS_LOCAL, type AutomationStatusResponse } from '@/lib/api';
+import starterDashboards from '@/lib/local/defaultDashboard.json';
 
 interface SettingsPanelProps {
     onClose: () => void;
@@ -394,6 +395,15 @@ export function SettingsPanel({ onClose }: SettingsPanelProps) {
                         <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wider">Layout Actions</h3>
 
                         <div className="grid grid-cols-1 gap-3">
+                            {IS_LOCAL && (
+                                <Button variant="outline" onClick={async () => {
+                                    if (!window.confirm('Replace your dashboards with the starter set (Today, Sleep, Readiness, Activity, Trends)?')) return;
+                                    await api.saveLayout(starterDashboards);
+                                    window.location.reload();
+                                }}>
+                                    Restore starter dashboards
+                                </Button>
+                            )}
                             <Button variant="outline" onClick={() => {
                                 api.getLayout()
                                     .then(data => {

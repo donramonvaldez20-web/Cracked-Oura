@@ -1,11 +1,119 @@
 {
   "dashboards": [
     {
-      "id": "default",
-      "name": "Daily",
+      "id": "today",
+      "name": "Today",
       "widgets": [
         {
-          "id": "1",
+          "id": "t1",
+          "type": "scores",
+          "title": "Scores",
+          "width": "col-span-12",
+          "height": "h-40",
+          "config": {
+            "dataKey": "",
+            "color": "#8AB4F8"
+          }
+        },
+        {
+          "id": "t2",
+          "type": "stats",
+          "title": "Key numbers",
+          "width": "col-span-12",
+          "height": "h-40",
+          "config": {
+            "dataKey": "today",
+            "color": "#8AB4F8"
+          }
+        },
+        {
+          "id": "t3",
+          "type": "day_heart_rate",
+          "title": "Heart rate",
+          "width": "col-span-8",
+          "height": "h-40",
+          "config": {
+            "dataKey": "",
+            "color": "#f87171"
+          }
+        },
+        {
+          "id": "t4",
+          "type": "workouts",
+          "title": "Workouts & sessions",
+          "width": "col-span-4",
+          "height": "h-40",
+          "config": {
+            "dataKey": "",
+            "color": "#8AB4F8"
+          }
+        },
+        {
+          "id": "t5",
+          "type": "stress_day",
+          "title": "Daytime stress",
+          "width": "col-span-12",
+          "height": "h-40",
+          "config": {
+            "dataKey": "",
+            "color": "#8AB4F8"
+          }
+        }
+      ],
+      "layout": [
+        {
+          "i": "t1",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "t2",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "h": 4,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "t3",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "h": 4,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "t4",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "h": 4,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "t5",
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "h": 4,
+          "moved": false,
+          "static": false
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep",
+      "widgets": [
+        {
+          "id": "s1",
           "type": "score",
           "title": "Sleep score",
           "width": "col-span-4",
@@ -16,7 +124,130 @@
           }
         },
         {
-          "id": "2",
+          "id": "s2",
+          "type": "sleep_stages",
+          "title": "Sleep stages",
+          "width": "col-span-8",
+          "height": "h-40",
+          "config": {
+            "dataKey": "",
+            "color": "#8AB4F8"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "stats",
+          "title": "Sleep details",
+          "width": "col-span-12",
+          "height": "h-40",
+          "config": {
+            "dataKey": "sleep",
+            "color": "#8AB4F8"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "contributors",
+          "title": "Sleep contributors",
+          "width": "col-span-6",
+          "height": "h-40",
+          "config": {
+            "dataKey": "sleep.contributors",
+            "color": "#8AB4F8"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "trend",
+          "title": "Heart rate during sleep",
+          "width": "col-span-6",
+          "height": "h-40",
+          "config": {
+            "dataKey": "sleep_session.hr_data",
+            "color": "#f87171",
+            "dataKeys": [
+              "sleep_session.hr_data"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "type": "trend",
+          "title": "HRV during sleep",
+          "width": "col-span-6",
+          "height": "h-40",
+          "config": {
+            "dataKey": "sleep_session.hrv_data",
+            "color": "#4ade80",
+            "dataKeys": [
+              "sleep_session.hrv_data"
+            ]
+          }
+        }
+      ],
+      "layout": [
+        {
+          "i": "s1",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 4,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "s2",
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "h": 5,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "s3",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 5,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "s4",
+          "x": 0,
+          "y": 10,
+          "w": 6,
+          "h": 6,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "s5",
+          "x": 6,
+          "y": 10,
+          "w": 6,
+          "h": 3,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "s6",
+          "x": 6,
+          "y": 13,
+          "w": 6,
+          "h": 3,
+          "moved": false,
+          "static": false
+        }
+      ]
+    },
+    {
+      "id": "readiness",
+      "name": "Readiness",
+      "widgets": [
+        {
+          "id": "r1",
           "type": "score",
           "title": "Readiness score",
           "width": "col-span-4",
@@ -27,149 +258,71 @@
           }
         },
         {
-          "id": "3",
-          "type": "score",
-          "title": "Activity score",
-          "width": "col-span-4",
+          "id": "r2",
+          "type": "stats",
+          "title": "Readiness details",
+          "width": "col-span-8",
           "height": "h-40",
           "config": {
-            "dataKey": "activity.score",
-            "color": "#f87171",
-            "dataKeys": [
-              "sleep.score"
-            ]
+            "dataKey": "readiness",
+            "color": "#8AB4F8"
           }
         },
         {
-          "id": "4",
-          "type": "trend",
-          "title": "Sleep hr",
-          "width": "col-span-4",
-          "height": "h-40",
-          "config": {
-            "dataKey": "sleep_session.hr_data",
-            "color": "#8AB4F8",
-            "dataKeys": [
-              "sleep_session.hr_data"
-            ]
-          }
-        },
-        {
-          "id": "5",
-          "type": "trend",
-          "title": "Sleep hrv",
-          "width": "col-span-4",
-          "height": "h-40",
-          "config": {
-            "dataKey": "sleep_session.hrv_data",
-            "color": "#8AB4F8",
-            "dataKeys": [
-              "sleep_session.hrv_data"
-            ]
-          }
-        },
-        {
-          "id": "7",
-          "type": "radar",
-          "title": "Sleep contributors",
-          "width": "col-span-4",
-          "height": "h-40",
-          "config": {
-            "dataKey": "sleep.contributors",
-            "color": "#8AB4F8",
-            "dataKeys": [
-              "sleep.contributors"
-            ]
-          }
-        },
-        {
-          "id": "8",
-          "type": "radar",
+          "id": "r3",
+          "type": "contributors",
           "title": "Readiness contributors",
-          "width": "col-span-4",
+          "width": "col-span-6",
           "height": "h-40",
           "config": {
             "dataKey": "readiness.contributors",
-            "color": "#4ade80",
-            "dataKeys": [
-              "sleep.contributors"
-            ]
+            "color": "#4ade80"
           }
         },
         {
-          "id": "9",
-          "type": "radar",
-          "title": "Activity contributors",
-          "width": "col-span-4",
-          "height": "h-40",
-          "config": {
-            "dataKey": "activity.contributors",
-            "color": "#f87171",
-            "dataKeys": [
-              "sleep.contributors"
-            ]
-          }
-        },
-        {
-          "id": "13",
+          "id": "r4",
           "type": "trend",
-          "title": "New Widget",
-          "width": "col-span-4",
-          "height": "h-40",
-          "config": {
-            "dataKey": "sleep_session.sleep_phase_5_min",
-            "color": "#8AB4F8",
-            "dataKeys": [
-              "sleep_session.sleep_phase_5_min"
-            ]
-          }
-        },
-        {
-          "id": "14",
-          "type": "json",
-          "title": "New Widget",
-          "width": "col-span-4",
-          "height": "h-40",
-          "config": {
-            "dataKey": "root",
-            "color": "#8AB4F8",
-            "dataKeys": [
-              "root"
-            ]
-          }
-        },
-        {
-          "id": "15",
-          "type": "table",
-          "title": "Sleep stats",
-          "width": "col-span-4",
+          "title": "Resting heart rate, last 30 days",
+          "width": "col-span-6",
           "height": "h-40",
           "config": {
             "dataKey": "sleep_session.lowest_heart_rate",
-            "color": "#8AB4F8",
+            "color": "#f87171",
             "dataKeys": [
-              "sleep_session.start_time",
-              "sleep_session.end_time",
-              "sleep_session.latency",
-              "sleep_session.total_sleep_duration",
-              "sleep_session.deep_sleep_duration",
-              "sleep_session.rem_sleep_duration",
-              "sleep_session.light_sleep_duration",
-              "sleep_session.awake_time",
-              "sleep_session.average_heart_rate",
-              "sleep_session.average_hrv",
-              "sleep_session.average_breath",
-              "sleep_session.time_in_bed",
-              "sleep.breathing_disturbance_index",
-              "sleep.average_spo2",
               "sleep_session.lowest_heart_rate"
-            ]
+            ],
+            "dateRange": {
+              "type": "relative",
+              "value": 30,
+              "unit": "days",
+              "anchor": "selected_date"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "type": "trend",
+          "title": "HRV, last 30 days",
+          "width": "col-span-6",
+          "height": "h-40",
+          "config": {
+            "dataKey": "sleep_session.average_hrv",
+            "color": "#4ade80",
+            "dataKeys": [
+              "sleep_session.average_hrv"
+            ],
+            "dateRange": {
+              "type": "relative",
+              "value": 30,
+              "unit": "days",
+              "anchor": "selected_date"
+            }
           }
         }
       ],
       "layout": [
         {
-          "i": "1",
+          "i": "r1",
           "x": 0,
           "y": 0,
           "w": 4,
@@ -178,101 +331,186 @@
           "static": false
         },
         {
-          "i": "2",
+          "i": "r2",
           "x": 4,
           "y": 0,
-          "w": 4,
-          "h": 4,
-          "moved": false,
-          "static": false
-        },
-        {
-          "i": "3",
-          "x": 8,
-          "y": 0,
-          "w": 4,
-          "h": 4,
-          "moved": false,
-          "static": false
-        },
-        {
-          "i": "4",
-          "x": 0,
-          "y": 8,
-          "w": 9,
+          "w": 8,
           "h": 5,
           "moved": false,
           "static": false
         },
         {
-          "i": "5",
+          "i": "r3",
           "x": 0,
-          "y": 13,
-          "w": 9,
-          "h": 5,
-          "moved": false,
-          "static": false
-        },
-        {
-          "i": "7",
-          "x": 0,
-          "y": 4,
-          "w": 4,
-          "h": 4,
-          "moved": false,
-          "static": false
-        },
-        {
-          "i": "8",
-          "x": 4,
-          "y": 4,
-          "w": 4,
-          "h": 4,
-          "moved": false,
-          "static": false
-        },
-        {
-          "i": "9",
-          "x": 8,
-          "y": 4,
-          "w": 4,
-          "h": 4,
-          "moved": false,
-          "static": false
-        },
-        {
-          "i": "13",
-          "x": 0,
-          "y": 18,
-          "w": 9,
-          "h": 5,
-          "moved": false,
-          "static": false
-        },
-        {
-          "i": "14",
-          "x": 0,
-          "y": 23,
-          "w": 12,
+          "y": 5,
+          "w": 6,
           "h": 7,
           "moved": false,
           "static": false
         },
         {
-          "i": "15",
-          "x": 9,
-          "y": 8,
-          "w": 3,
-          "h": 15,
+          "i": "r4",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "h": 4,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "r5",
+          "x": 6,
+          "y": 9,
+          "w": 6,
+          "h": 4,
           "moved": false,
           "static": false
         }
       ]
     },
     {
-      "id": "dashboard-1769877426113",
+      "id": "activity",
+      "name": "Activity",
+      "widgets": [
+        {
+          "id": "a1",
+          "type": "score",
+          "title": "Activity score",
+          "width": "col-span-4",
+          "height": "h-40",
+          "config": {
+            "dataKey": "activity.score",
+            "color": "#f87171"
+          }
+        },
+        {
+          "id": "a2",
+          "type": "stats",
+          "title": "Activity details",
+          "width": "col-span-8",
+          "height": "h-40",
+          "config": {
+            "dataKey": "activity",
+            "color": "#8AB4F8"
+          }
+        },
+        {
+          "id": "a3",
+          "type": "contributors",
+          "title": "Activity contributors",
+          "width": "col-span-6",
+          "height": "h-40",
+          "config": {
+            "dataKey": "activity.contributors",
+            "color": "#f87171"
+          }
+        },
+        {
+          "id": "a4",
+          "type": "workouts",
+          "title": "Workouts & sessions",
+          "width": "col-span-6",
+          "height": "h-40",
+          "config": {
+            "dataKey": "",
+            "color": "#8AB4F8"
+          }
+        },
+        {
+          "id": "a5",
+          "type": "trend",
+          "title": "Steps, last 30 days",
+          "width": "col-span-12",
+          "height": "h-40",
+          "config": {
+            "dataKey": "activity.steps",
+            "color": "#f87171",
+            "dataKeys": [
+              "activity.steps"
+            ],
+            "dateRange": {
+              "type": "relative",
+              "value": 30,
+              "unit": "days",
+              "anchor": "selected_date"
+            }
+          }
+        }
+      ],
+      "layout": [
+        {
+          "i": "a1",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 4,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "a2",
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "h": 5,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "a3",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "a4",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "a5",
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "h": 5,
+          "moved": false,
+          "static": false
+        }
+      ]
+    },
+    {
+      "id": "trends",
       "name": "Trends",
       "widgets": [
+        {
+          "id": "tr0",
+          "type": "trend",
+          "title": "Scores, last 30 days",
+          "width": "col-span-12",
+          "height": "h-40",
+          "config": {
+            "dataKey": "sleep.score",
+            "color": "#8AB4F8",
+            "dataKeys": [
+              "sleep.score",
+              "readiness.score",
+              "activity.score"
+            ],
+            "dateRange": {
+              "type": "relative",
+              "value": 30,
+              "unit": "days",
+              "anchor": "selected_date"
+            }
+          }
+        },
         {
           "id": "1",
           "type": "trend",
@@ -318,9 +556,18 @@
       ],
       "layout": [
         {
-          "i": "1",
+          "i": "tr0",
           "x": 0,
           "y": 0,
+          "w": 12,
+          "h": 6,
+          "moved": false,
+          "static": false
+        },
+        {
+          "i": "1",
+          "x": 0,
+          "y": 6,
           "w": 12,
           "h": 7,
           "moved": false,
@@ -329,7 +576,7 @@
         {
           "i": "2",
           "x": 0,
-          "y": 7,
+          "y": 13,
           "w": 12,
           "h": 6,
           "moved": false,
@@ -338,5 +585,5 @@
       ]
     }
   ],
-  "activeDashboardId": "default"
+  "activeDashboardId": "today"
 }

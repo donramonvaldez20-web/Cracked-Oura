@@ -5,6 +5,9 @@ import { BarChartCanvas } from './widgets/BarChartCanvas';
 import { RadarChartCanvas } from './widgets/RadarChartCanvas';
 import { JSONWidget } from './widgets/JSONWidget';
 import type { WidgetInstance } from '@/types';
+import { ScoresRow, ContributorsList, StatsTiles, SleepStages, DayHeartRate, StressDay, WorkoutsList } from './widgets/HealthWidgets';
+
+const SCORE_LABELS: Record<string, string> = { 'sleep.score': 'Sleep', 'readiness.score': 'Readiness', 'activity.score': 'Activity' };
 
 interface WidgetRegistryProps {
     widget: WidgetInstance;
@@ -28,7 +31,7 @@ export const WidgetRegistry = ({ widget, data, date, onUpdate }: WidgetRegistryP
     switch (widget.type) {
         case 'score':
             const score = resolveData(widget.config.dataKey || '') || 0;
-            const scoreLabel = widget.config.dataKey || 'Score';
+            const scoreLabel = SCORE_LABELS[widget.config.dataKey || ''] || widget.config.dataKey || 'Score';
             return (
                 <ScoreGaugeCanvas
                     score={typeof score === 'number' ? score : 0}
@@ -132,6 +135,20 @@ export const WidgetRegistry = ({ widget, data, date, onUpdate }: WidgetRegistryP
                     fetchFullDump={isRoot}
                 />
             );
+        case 'scores':
+            return <ScoresRow data={data} />;
+        case 'contributors':
+            return <ContributorsList contributors={resolveData(widget.config.dataKey || '')} color={widget.config.color} />;
+        case 'stats':
+            return <StatsTiles data={data} preset={widget.config.dataKey || 'today'} />;
+        case 'sleep_stages':
+            return <SleepStages session={data?.sleep_session} />;
+        case 'day_heart_rate':
+            return <DayHeartRate date={date} />;
+        case 'stress_day':
+            return <StressDay data={data} />;
+        case 'workouts':
+            return <WorkoutsList data={data} />;
         default:
             return (
                 <div className="flex items-center justify-center h-full text-muted-foreground">

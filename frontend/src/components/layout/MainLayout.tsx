@@ -1,7 +1,18 @@
 import { IS_LOCAL } from '@/lib/api';
 import { AppSidebar } from "./AppSidebar";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Calendar as CalendarIcon, ChevronLeft, ChevronRight } from "lucide-react";
+import { Sparkles, Calendar as CalendarIcon, ChevronLeft, ChevronRight, Home, Moon, HeartPulse, Flame, TrendingUp, LayoutDashboard, Menu, Settings } from "lucide-react";
+import { useState } from "react";
+
+const tabIcon = (name: string) => {
+    const n = name.toLowerCase();
+    if (n.includes("today") || n.includes("home") || n.includes("daily")) return Home;
+    if (n.includes("sleep")) return Moon;
+    if (n.includes("readiness")) return HeartPulse;
+    if (n.includes("activ")) return Flame;
+    if (n.includes("trend")) return TrendingUp;
+    return LayoutDashboard;
+};
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { format } from "date-fns";
@@ -51,11 +62,32 @@ export function MainLayout({
     onChatPageSelect
 }: MainLayoutProps) {
     const activeDashboardName = dashboards.find(d => d.id === activeDashboardId)?.name || "Dashboard";
+    const [drawerOpen, setDrawerOpen] = useState(false);
+    const sidebarProps = {
+        onSettingsClick, dashboards, activeDashboardId, onDashboardAdd, onDashboardDelete, onDashboardRename, activeView, onChatPageSelect,
+    };
 
     return (
         <div className="flex h-screen w-full bg-background text-foreground overflow-hidden">
-            {/* Left Sidebar */}
+            {/* Phone: full sidebar as a drawer (manage dashboards) */}
+            {drawerOpen && (
+                <div className="fixed inset-0 z-50 flex md:hidden" onClick={() => setDrawerOpen(false)}>
+                    <div onClick={e => e.stopPropagation()} className="h-full">
+                        <AppSidebar
+                            {...sidebarProps}
+                            defaultCollapsed={false}
+                            className="h-full"
+                            onDashboardSelect={(id) => { onDashboardSelect(id); setDrawerOpen(false); }}
+                            onSettingsClick={() => { setDrawerOpen(false); onSettingsClick?.(); }}
+                        />
+                    </div>
+                    <div className="flex-1 bg-black/60" />
+                </div>
+            )}
+
+            {/* Left Sidebar (tablet/desktop) */}
             <AppSidebar
+                className="hidden md:flex"
                 onSettingsClick={onSettingsClick}
                 dashboards={dashboards}
                 activeDashboardId={activeDashboardId}
@@ -148,13 +180,38 @@ export function MainLayout({
 
                 {/* Dashboard Content */}
                 <div className="flex-1 flex overflow-hidden">
-                    <main className="flex-1 overflow-auto p-3 md:p-6 relative">
+                    <main className="flex-1 overflow-auto p-3 md:p-6 relative isolate">
                         {children}
                     </main>
 
                     {/* Persistent Right Panel */}
                     {rightPanel}
                 </div>
+
+                {/* Phone: bottom tab bar */}
+                <nav className="md:hidden flex border-t bg-card pb-[env(safe-area-inset-bottom)]" aria-label="Dashboards">
+                    <div className="flex flex-1 overflow-x-auto">
+                        {dashboards.map(d => {
+                            const Icon = tabIcon(d.name);
+                            const active = d.id === activeDashboardId && activeView !== 'chat-page';
+                            return (
+                                <button key={d.id} onClick={() => onDashboardSelect(d.id)}
+                                    className={cn("flex min-w-[64px] flex-1 flex-col items-center gap-0.5 px-1 py-2 text-[11px]",
+                                        active ? "text-foreground" : "text-muted-foreground")}
+                                    aria-current={active ? "page" : undefined}>
+                                    <Icon className="h-5 w-5" />
+                                    <span className="max-w-[72px] truncate">{d.name}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                    <button onClick={onSettingsClick} className="flex w-14 flex-col items-center gap-0.5 py-2 text-[11px] text-muted-foreground" aria-label="Settings">
+                        <Settings className="h-5 w-5" /><span>Settings</span>
+                    </button>
+                    <button onClick={() => setDrawerOpen(true)} className="flex w-12 flex-col items-center gap-0.5 py-2 text-[11px] text-muted-foreground" aria-label="More">
+                        <Menu className="h-5 w-5" /><span>More</span>
+                    </button>
+                </nav>
             </div>
         </div>
     );

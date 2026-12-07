@@ -1,4 +1,6 @@
 import { useIsMobile } from '@/hooks/useIsMobile';
+
+const AUTO_HEIGHT_TYPES = new Set(['scores', 'stats', 'contributors', 'sleep_stages', 'stress_day', 'workouts', 'day_heart_rate']);
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
 import RGL, { WidthProvider } from 'react-grid-layout/legacy';
@@ -106,8 +108,8 @@ export function DashboardGrid({
                 </GridLayout >
             ) : (
                 <div
-                    className={cn("grid grid-cols-12 gap-4", isMobile ? "p-0" : "p-4")}
-                    style={{
+                    className={cn(isMobile ? "flex flex-col gap-3" : "grid grid-cols-12 gap-4 p-4")}
+                    style={isMobile ? undefined : {
                         gridAutoRows: '60px'
                     }}
                 >
@@ -122,10 +124,12 @@ export function DashboardGrid({
                             <div
                                 key={widget.id}
                                 className="relative group"
-                                style={isMobile ? {
-                                    gridColumn: '1 / span 12',
-                                    gridRow: `auto / span ${Math.max(layoutItem.h || 1, 4)}`
-                                } : {
+                                style={isMobile ? (
+                                    // Summary widgets size to their content; charts keep a fixed height.
+                                    AUTO_HEIGHT_TYPES.has(widget.type)
+                                        ? {}
+                                        : { height: `${Math.max(layoutItem.h || 1, 4) * 60 + (Math.max(layoutItem.h || 1, 4) - 1) * 16}px` }
+                                ) : {
                                     gridColumn: `${(layoutItem.x || 0) + 1} / span ${layoutItem.w || 1}`,
                                     gridRow: `${(layoutItem.y || 0) + 1} / span ${layoutItem.h || 1}`
                                 }}

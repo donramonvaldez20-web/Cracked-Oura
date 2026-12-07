@@ -25,6 +25,7 @@ import type { Dashboard } from "@/types";
 
 interface AppSidebarProps {
     className?: string;
+    defaultCollapsed?: boolean;
     dashboards: Dashboard[];
     activeDashboardId: string;
     onDashboardSelect: (id: string) => void;
@@ -38,6 +39,7 @@ interface AppSidebarProps {
 
 export function AppSidebar({
     className,
+    defaultCollapsed,
     dashboards,
     activeDashboardId,
     onDashboardSelect,
@@ -48,7 +50,7 @@ export function AppSidebar({
     onChatPageSelect,
     activeView = 'dashboard'
 }: AppSidebarProps) {
-    const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
+    const [collapsed, setCollapsed] = useState(() => defaultCollapsed ?? (typeof window !== 'undefined' && window.innerWidth < 768));
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editName, setEditName] = useState("");
 

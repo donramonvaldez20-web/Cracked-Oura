@@ -111,7 +111,7 @@ export function WidgetEditorPanel({ onClose, onSave, onChange, widget }: WidgetE
     };
 
     return (
-        <div className="w-[400px] border-l bg-card flex flex-col h-full">
+        <div className="fixed inset-0 z-50 w-full md:static md:z-auto md:w-[400px] border-l bg-card flex flex-col h-full">
             <div className="p-6 border-b flex items-center justify-between">
                 <h2 className="text-lg font-semibold">{widget ? "Edit Widget" : "Add Widget"}</h2>
                 <Button variant="ghost" size="icon" onClick={onClose}>
@@ -165,6 +165,13 @@ export function WidgetEditorPanel({ onClose, onSave, onChange, widget }: WidgetE
                             <SelectItem value="radar">Radar Chart</SelectItem>
                             <SelectItem value="table">Table</SelectItem>
                             <SelectItem value="json">JSON Viewer</SelectItem>
+                            <SelectItem value="scores">Score Rings (all three)</SelectItem>
+                            <SelectItem value="contributors">Contributors List (key: sleep/readiness/activity.contributors)</SelectItem>
+                            <SelectItem value="stats">Key Stats (key: today, sleep, readiness or activity)</SelectItem>
+                            <SelectItem value="sleep_stages">Sleep Stages</SelectItem>
+                            <SelectItem value="day_heart_rate">Daytime Heart Rate</SelectItem>
+                            <SelectItem value="stress_day">Daytime Stress</SelectItem>
+                            <SelectItem value="workouts">Workouts & Sessions</SelectItem>
                         </SelectContent>
                     </Select>
                     <p className="text-xs text-muted-foreground">
